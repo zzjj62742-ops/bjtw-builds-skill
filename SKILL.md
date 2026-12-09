@@ -36,9 +36,9 @@ description: 为《王者荣耀》边境突围按具体英雄生成铭文、前�
 ## 4. 工作流与证据纪律
 
 ### 执行步骤
-1. 先查 [references/hero-library.md](references/hero-library.md)：命中已沉淀英雄且无近期大改时，直接按规范排版输出；若英雄不在库中，继续第 2 步。
-2. 查 [references/evidence-database.md](references/evidence-database.md) 与 [references/equipment-pool.md](references/equipment-pool.md)，并结合该英雄当前版本的 **5v5 热门出装 / 国服出装** 锚定技能机制与核心属性阈值，再按边境四要素与模式机制（回血降 40%、后期高防、战力数值参考等）现场推导校准。
-3. 新英雄推导完成后，按统一结构追加写入 `references/hero-library.md`（若仅在只读会话中无法写文件，则仅在对话交付）。
+1. 先查 `references/heroes/<英雄名>.md`（一英雄一文件，避免上下文膨胀）：命中且无近期大改时，直接按规范排版输出；若英雄不在库中，继续第 2 步。
+2. 未命中时，**优先零联网额度查阅本地** [references/official-5v5-index.json](references/official-5v5-index.json) 中该英雄的官网 5v5 热门出装、铭文及 `out_of_pool` 标记（版本大更时可运行 `scripts/sync-official-5v5.ps1` 零额度全量刷新），同时交叉核对 [references/evidence-database.md](references/evidence-database.md) 与 [references/equipment-pool.md](references/equipment-pool.md)，按边境装备池映射与模式机制（回血降 40%、后期高防、战力数值参考等）现场推导两套方案。仅当新英雄不在本地索引或无官网详情页时，再联网检索静态图文。
+3. 新英雄推导完成后，按统一结构单独写入 `references/heroes/<英雄名>.md`（若仅在只读会话中无法写文件，则仅在对话交付）。
 
 ### 社媒图文证据纪律
 - **只认可读正文与清晰静态配图**：优先作者专栏与明确标注的图文笔记，检索时可结合“边境突围 + 英雄名 + 铭文/出装/图文”。
@@ -47,8 +47,8 @@ description: 为《王者荣耀》边境突围按具体英雄生成铭文、前�
 - **明确标明来源性质**：每套方案的铭文与核心依据必须标注 `作者明确建议`、`本 skill 机制推导` 或 `5v5 主流映射 + 本 skill 边境校准`。
 
 ### 主流出装参考与边境校准（5v5 热门 / 国服出装）
-- **机制锚定**：当边境突围专属静态图文不足或版本过旧时，参考该英雄当前版本的 5v5 热门出装 / 国服出装，提取其核心伤害循环、关键属性阈值与核心件搭配。
-- **池外硬过滤与映射**：严禁照搬边境商店买不到的 5v5 装备（打野刀、纯净苍穹、破军、破晓、泣血之刃、噬神之书、复活甲等），一律按 [references/equipment-pool.md](references/equipment-pool.md) 第五节映射为边境池内等价装备。
+- **零额度官方主源**：优先读取本地 [references/official-5v5-index.json](references/official-5v5-index.json)（由 `scripts/sync-official-5v5.ps1` 直接拉取 `pvp.qq.com` 全英雄官网数据生成，含出装、铭文与 `out_of_pool` 池外标记），提取核心伤害循环、关键属性阈值与核心件搭配。
+- **池外硬过滤与映射**：严禁照搬边境商店买不到的 5v5 装备（打野刀、纯净苍穹、破军/强者破军、破晓、泣血之刃、噬神之书、复活甲等），一律按 [references/equipment-pool.md](references/equipment-pool.md) 第五节映射为边境池内等价装备。
 - **边境环境二次校准**：针对“回血降低 40%”（抬高吸血铭文/反回复权重）、“后期高血高防”（强化穿透刚需）、“单挑/多方混战易被秒”（补足移速与防装容错）三项模式差异调整出装与铭文。
 - **透明标注**：经 5v5 主流映射校准得出的方案，须明确标注为 `5v5 主流映射 + 本 skill 边境校准`，不得冒充边境突围实测作者推荐。
 
