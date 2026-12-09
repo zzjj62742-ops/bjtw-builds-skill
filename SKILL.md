@@ -1,5 +1,5 @@
 ---
-name: bjtw-builds-gemini
+name: bjtw-builds-skill
 description: 为《王者荣耀》边境突围按具体英雄生成铭文、前期带鞋六格、后期卖鞋无鞋终装与临战灵活位保命方案；融合严格图文证据纪律与对话内手机友好表格排版（两套同构装备表），默认不生成文件。
 ---
 
