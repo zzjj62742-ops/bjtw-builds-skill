@@ -13,7 +13,7 @@
 ## 目录结构
 
 ```text
-bjtw-builds-gemini/
+bjtw-builds-skill/
 ├── README.md
 ├── SKILL.md                             # 主技能规范与排版约束
 ├── scripts/
@@ -27,9 +27,9 @@ bjtw-builds-gemini/
 
 ## 安装与使用
 
-将 `bjtw-builds-gemini` 文件夹复制到你的 Agent 全局技能目录（例如 `~/.gemini/config/skills/bjtw-builds-gemini/`），重启或新开会话后直接提问即可：
+将 `bjtw-builds-skill` 文件夹复制到你的 Agent 全局技能目录（例如 `~/.gemini/config/skills/bjtw-builds-skill/`），重启或新开会话后直接提问即可：
 
-- `/bjtw-builds-gemini 吕布`
+- `/bjtw-builds-skill 吕布`
 - `边境突围马可波罗出装和铭文`
 - 也可以直接发送王者营地国服出装截图，基于截图做精准的边境装备池映射。
 
